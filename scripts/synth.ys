@@ -1,0 +1,11 @@
+# Yosys: synthesize the MAC core to a simple generic gate library for DFT.
+# Every flop becomes a plain $_DFF_P_ (enables and sync reset turned into logic),
+# so the scan-insertion script can swap each one for a mux-D scan flop.
+read_verilog -sv rtl/mac_pipe.sv
+hierarchy -check -top mac_pipe
+synth -flatten -top mac_pipe
+dfflegalize -cell $_DFF_P_ x
+abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX
+opt_clean -purge
+stat
+write_json build/mac_synth.json

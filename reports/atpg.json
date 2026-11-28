@@ -1,0 +1,91 @@
+{
+  "design": "mac_pipe",
+  "gates": 2164,
+  "gate_kinds": {
+    "NOT": 2,
+    "MUX": 72,
+    "NAND": 1023,
+    "OR": 41,
+    "AND": 329,
+    "XOR": 576,
+    "XNOR": 53,
+    "ANDNOT": 25,
+    "ORNOT": 40,
+    "NOR": 3
+  },
+  "flops": 112,
+  "nets": 2312,
+  "scan_chains": 1,
+  "chain_length": 112,
+  "faults": {
+    "DT": 4623,
+    "DC": 0,
+    "UT": 1,
+    "AB": 0,
+    "UD": 0,
+    "total": 4624,
+    "fault_coverage": 99.98,
+    "test_coverage": 100.0
+  },
+  "blocks": {
+    "operand_regs": {
+      "DT": 192,
+      "DC": 0,
+      "UT": 0,
+      "AB": 0,
+      "UD": 0,
+      "total": 192,
+      "fault_coverage": 100.0,
+      "test_coverage": 100.0
+    },
+    "multiplier": {
+      "DT": 3521,
+      "DC": 0,
+      "UT": 1,
+      "AB": 0,
+      "UD": 0,
+      "total": 3522,
+      "fault_coverage": 99.97,
+      "test_coverage": 100.0
+    },
+    "accumulator": {
+      "DT": 868,
+      "DC": 0,
+      "UT": 0,
+      "AB": 0,
+      "UD": 0,
+      "total": 868,
+      "fault_coverage": 100.0,
+      "test_coverage": 100.0
+    },
+    "control": {
+      "DT": 42,
+      "DC": 0,
+      "UT": 0,
+      "AB": 0,
+      "UD": 0,
+      "total": 42,
+      "fault_coverage": 100.0,
+      "test_coverage": 100.0
+    }
+  },
+  "patterns": 48,
+  "random_patterns_kept": 74,
+  "podem_patterns": 5,
+  "sat_tests": 0,
+  "sat_proven_untestable": 1,
+  "patterns_before_compaction": 79,
+  "shift_cycles_per_pattern": 112,
+  "test_cycles": 5537,
+  "seed": 1,
+  "backtrack_limit": 2000,
+  "untestable": [
+    "$abc$4766$new_n297 SA1"
+  ],
+  "aborted": [],
+  "runtime_s": 4.8,
+  "controller_cells": {
+    "jtag_tap": 149,
+    "mbist_march": 251
+  }
+}

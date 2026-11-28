@@ -1,0 +1,8 @@
+# Yosys: check that the DFT controllers are synthesizable and report their size
+read_verilog -sv rtl/jtag_tap.sv
+synth -top jtag_tap
+tee -o build/stat_jtag_tap.txt stat
+design -reset
+read_verilog -sv rtl/mbist_march.sv
+synth -top mbist_march
+tee -o build/stat_mbist_march.txt stat

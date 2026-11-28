@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="20" failures="0">
+  <testsuite name="flow" tests="1" failures="0">
+    <testcase classname="flow" name="synth_scan_atpg" time="8.9">
+    </testcase>
+  </testsuite>
+  <testsuite name="equiv" tests="4" failures="0">
+    <testcase classname="equiv" name="seed1" time="5.2">
+    </testcase>
+    <testcase classname="equiv" name="seed2" time="4.2">
+    </testcase>
+    <testcase classname="equiv" name="seed3" time="4.2">
+    </testcase>
+    <testcase classname="equiv" name="seed4" time="4.5">
+    </testcase>
+  </testsuite>
+  <testsuite name="scan" tests="2" failures="0">
+    <testcase classname="scan" name="pattern_replay" time="5.3">
+    </testcase>
+    <testcase classname="scan" name="fault_injection" time="757.0">
+    </testcase>
+  </testsuite>
+  <testsuite name="tap" tests="4" failures="0">
+    <testcase classname="tap" name="seed1" time="3.6">
+    </testcase>
+    <testcase classname="tap" name="seed2" time="2.5">
+    </testcase>
+    <testcase classname="tap" name="seed3" time="2.5">
+    </testcase>
+    <testcase classname="tap" name="seed4" time="2.5">
+    </testcase>
+  </testsuite>
+  <testsuite name="mbist" tests="1" failures="0">
+    <testcase classname="mbist" name="march_c_campaign" time="19.1">
+    </testcase>
+  </testsuite>
+  <testsuite name="mutants" tests="8" failures="0">
+    <testcase classname="mutants" name="BUG_SCAN_MUX_INV" time="3.7">
+    </testcase>
+    <testcase classname="mutants" name="BUG_XOR_AS_OR" time="3.1">
+    </testcase>
+    <testcase classname="mutants" name="BUG_TAP_FSM" time="3.0">
+    </testcase>
+    <testcase classname="mutants" name="BUG_TAP_IR_RESET" time="3.2">
+    </testcase>
+    <testcase classname="mutants" name="BUG_BYPASS_COMB" time="3.1">
+    </testcase>
+    <testcase classname="mutants" name="BUG_MARCH_NO_DOWN" time="17.3">
+    </testcase>
+    <testcase classname="mutants" name="BUG_MBIST_CMP_MASK" time="15.5">
+    </testcase>
+    <testcase classname="mutants" name="BUG_MBIST_ONE_BG" time="5.9">
+    </testcase>
+  </testsuite>
+</testsuites>

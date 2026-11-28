@@ -1,0 +1,41 @@
+name: ci
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verilator
+        run: sudo apt-get update && sudo apt-get install -y verilator
+      - name: Verilator lint (-Wall) of the synthesizable RTL
+        run: |
+          verilator --version
+          for t in mac_pipe jtag_tap mbist_march; do
+            echo "== $t"; verilator --lint-only -Wall --top-module $t rtl/$t.sv
+          done
+
+  dft:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y iverilog
+          pip install yowasp-yosys python-sat
+      - name: Synthesis, scan insertion and ATPG
+        run: python scripts/dft_flow.py
+      - name: Regression + mutants (Icarus Verilog)
+        run: python scripts/run_regression.py --sim iverilog --seeds 2 --cycles 5000 --fault-stride 10 --inter 30 --intra 20 --afn 50
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dft-reports
+          path: |
+            reports/
+            docs/
+            build/mac_scan.v
+            build/fault_list.txt
