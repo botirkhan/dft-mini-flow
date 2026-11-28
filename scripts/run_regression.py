@@ -94,12 +94,16 @@ class Sim:
             cmd = ["iverilog", "-g2012", "-I", BUILD, "-s", top, "-o", "sim.vvp"] + \
                   [f"-D{x}" for x in defines] + files
             if self._run(cmd, d, os.path.join(d, "compile.txt")):
+                print(open(os.path.join(d, "compile.txt"), errors="replace").read()[-3000:])
                 raise RuntimeError(f"iverilog failed for {name}: see {d}/compile.txt")
         self.cache[key] = d
         return d
 
     def run(self, top, plusargs=(), defines=(), tag="run"):
-        d = self.build(top, defines)
+        try:
+            d = self.build(top, defines)
+        except RuntimeError as e:
+            return f"BUILD FAILED: {e}", 0.0
         log = os.path.join(d, f"{tag}.txt")
         t0 = time.time()
         if self.kind == "xsim":
@@ -205,7 +209,7 @@ def main():
         for macro, top, plus, what in MUTANTS:
             try:
                 out, secs = sim.run(top, plus, defines=[macro], tag="mutant")
-                caught = "TEST PASSED" not in out
+                caught = "TEST PASSED" not in out and not out.startswith("BUILD FAILED")
             except RuntimeError as e:
                 out, secs, caught = str(e), 0.0, False
             record("mutants", macro, caught, secs, {"test": top, "breaks": what,

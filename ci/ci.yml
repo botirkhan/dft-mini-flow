@@ -38,4 +38,5 @@ jobs:
             reports/
             docs/
             build/mac_scan.v
+            build/sim/*/compile.txt
             build/fault_list.txt

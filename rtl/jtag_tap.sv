@@ -33,7 +33,9 @@ module jtag_tap #(
     } state_t;
 
     localparam logic [3:0] I_IDCODE = 4'b0001;
-    localparam logic [3:0] I_BYPASS = 4'b1111;
+    /* verilator lint_off UNUSEDPARAM */
+    localparam logic [3:0] I_BYPASS = 4'b1111;      // documents the opcode; decode treats any unused code as BYPASS
+    /* verilator lint_on UNUSEDPARAM */
     localparam logic [3:0] I_MBIST  = 4'b1000;
 
     state_t state, nxt;
