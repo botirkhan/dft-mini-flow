@@ -24,13 +24,13 @@ module jtag_tap #(
     output logic        bist_start_tgl,      // toggles once per start request
     input  logic [15:0] bist_status          // already synchronized to TCK
 );
-    typedef enum logic [3:0] {
+    // TAP states (plain 4-bit codes; Icarus rejects ternaries on enum types)
+    localparam logic [3:0]
         TLR    = 4'h0, RTI    = 4'h1,
         SEL_DR = 4'h2, CAP_DR = 4'h3, SH_DR  = 4'h4, EX1_DR = 4'h5,
         PAU_DR = 4'h6, EX2_DR = 4'h7, UPD_DR = 4'h8,
         SEL_IR = 4'h9, CAP_IR = 4'hA, SH_IR  = 4'hB, EX1_IR = 4'hC,
-        PAU_IR = 4'hD, EX2_IR = 4'hE, UPD_IR = 4'hF
-    } state_t;
+        PAU_IR = 4'hD, EX2_IR = 4'hE, UPD_IR = 4'hF;
 
     localparam logic [3:0] I_IDCODE = 4'b0001;
     /* verilator lint_off UNUSEDPARAM */
@@ -38,10 +38,10 @@ module jtag_tap #(
     /* verilator lint_on UNUSEDPARAM */
     localparam logic [3:0] I_MBIST  = 4'b1000;
 
-    state_t state, nxt;
+    logic [3:0] state, nxt;
 
     always_comb begin
-        unique case (state)
+        case (state)
             TLR:    nxt = tms ? TLR    : RTI;
             RTI:    nxt = tms ? SEL_DR : RTI;
             SEL_DR: nxt = tms ? SEL_IR : CAP_DR;
