@@ -11,7 +11,7 @@
 `timescale 1ns/1ps
 module tb_tap;
     reg clk = 1'b0, rst = 1'b1;
-    reg tck = 1'b0, trst_n = 1'b0, tms = 1'b1, tdi = 1'b0;
+    reg tck = 1'b0, trst_n = 1'b1, tms = 1'b1, tdi = 1'b0;
     wire tdo;
     wire out_valid, out_last;
     wire [39:0] acc_out;
@@ -60,7 +60,7 @@ module tb_tap;
     task chk(input cond, input [8*40-1:0] msg);
         begin
             checks = checks + 1;
-            if (!cond) begin
+            if (cond !== 1'b1) begin          // X counts as a failure
                 errors = errors + 1;
                 if (errors <= 20) $display("ERROR: %0s (t=%0t)", msg, $time);
             end
@@ -127,6 +127,10 @@ module tb_tap;
                 polls = polls + 1;
             end
             chk(st[1], "MBIST never reported done");
+            if (!st[1])
+                $display("DEBUG tgl=%b sync=%b start=%b running=%b busy=%b done=%b status_clk=%h status_tck=%h ir=%h",
+                         dut.u_tap.bist_start_tgl, dut.tgl_sync, dut.bist_start, dut.u_mbist.running,
+                         dut.u_mbist.busy, dut.u_mbist.done, dut.status_clk, dut.status_tck, dut.u_tap.ir);
             pass = st[1] && !st[2];
             errs = st[15:8];
         end
@@ -139,7 +143,8 @@ module tb_tap;
         seed0 = seed;
         for (k = 0; k < 32; k = k + 1) arc[k] = 1'b0;
         tck = 1'b1;
-        #20 trst_n = 1'b1; rst = 1'b1;
+        #1  trst_n = 1'b0;                     // real TRST_N pulse (an edge every simulator sees)
+        #19 trst_n = 1'b1; rst = 1'b1;
         #40 rst = 1'b0;
         chk(dut.u_tap.state == TLR, "TRST_N did not reset the TAP");
 
